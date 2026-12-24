@@ -7,158 +7,43 @@
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: Tahoma, sans-serif;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-  color: #fff;
-  min-height: 100vh;
-  padding: 15px;
-}
+body { font-family: Tahoma, sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; min-height: 100vh; padding: 15px; }
 .container { max-width: 500px; margin: 0 auto; }
-.header {
-  text-align: center;
-  padding: 20px;
-  background: linear-gradient(135deg, #4caf50, #2e7d32);
-  border-radius: 15px;
-  margin-bottom: 15px;
-  box-shadow: 0 4px 15px rgba(76,175,80,0.4);
-}
+.header { text-align: center; padding: 20px; background: linear-gradient(135deg, #4caf50, #2e7d32); border-radius: 15px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(76,175,80,0.4); }
 .header h1 { font-size: 1.5em; margin-bottom: 5px; }
 .header p { font-size: 0.9em; opacity: 0.9; }
-
-.type-selector {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-.type-btn {
-  flex: 1;
-  padding: 15px;
-  border: 2px solid #4caf50;
-  border-radius: 10px;
-  background: transparent;
-  color: #fff;
-  font-size: 1em;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-.type-btn.active {
-  background: #4caf50;
-  color: #fff;
-}
+.login-box { background: rgba(255,255,255,0.1); border-radius: 15px; padding: 20px; text-align: center; }
+.login-box input, .manual-input input { width: 100%; padding: 12px; border: 2px solid #4caf50; border-radius: 8px; background: rgba(255,255,255,0.1); color: #fff; font-size: 1.1em; text-align: center; }
+.login-box button { width: 100%; padding: 14px; margin-top: 10px; border: none; border-radius: 8px; background: #4caf50; color: #fff; font-size: 1.1em; font-weight: bold; cursor: pointer; }
+#loginMsg { margin-top: 10px; font-weight: bold; }
+.user-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-weight: bold; }
+.user-bar button { padding: 8px 14px; border: none; border-radius: 8px; background: #f44336; color: #fff; font-weight: bold; cursor: pointer; }
+.type-selector { display: flex; gap: 10px; margin-bottom: 15px; }
+.type-btn { flex: 1; padding: 15px; border: 2px solid #4caf50; border-radius: 10px; background: transparent; color: #fff; font-size: 1em; font-weight: bold; cursor: pointer; }
+.type-btn.active { background: #4caf50; }
 .type-btn .icon { font-size: 1.5em; display: block; margin-bottom: 5px; }
-
-#reader {
-  background: #000;
-  border-radius: 15px;
-  overflow: hidden;
-  margin-bottom: 15px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-}
+#reader { background: #000; border-radius: 15px; overflow: hidden; margin-bottom: 15px; }
 #reader video { width: 100% !important; border-radius: 15px; }
-
-.status {
-  text-align: center;
-  padding: 15px;
-  border-radius: 10px;
-  margin-bottom: 15px;
-  font-weight: bold;
-  font-size: 1.1em;
-}
-.status.ready { background: #4caf50; }
-.status.scanning { background: #2196f3; animation: pulse 1s infinite; }
-.status.success { background: #4caf50; }
+.status { text-align: center; padding: 15px; border-radius: 10px; margin-bottom: 15px; font-weight: bold; font-size: 1.1em; }
+.status.ready, .status.success { background: #4caf50; }
+.status.scanning { background: #2196f3; }
 .status.error { background: #f44336; }
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
-}
-
-.results {
-  background: rgba(255,255,255,0.1);
-  border-radius: 10px;
-  padding: 15px;
-  max-height: 300px;
-  overflow-y: auto;
-}
-.result-item {
-  padding: 10px;
-  margin-bottom: 8px;
-  border-radius: 8px;
-  border-right: 4px solid #4caf50;
-  background: rgba(76,175,80,0.2);
-  animation: slideIn 0.3s ease;
-}
-.result-item.error {
-  border-right-color: #f44336;
-  background: rgba(244,67,54,0.2);
-}
-@keyframes slideIn {
-  from { transform: translateX(20px); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
-}
+.results { background: rgba(255,255,255,0.1); border-radius: 10px; padding: 15px; max-height: 300px; overflow-y: auto; }
+.result-item { padding: 10px; margin-bottom: 8px; border-radius: 8px; border-right: 4px solid #4caf50; background: rgba(76,175,80,0.2); }
+.result-item.error { border-right-color: #f44336; background: rgba(244,67,54,0.2); }
 .result-item .name { font-weight: bold; font-size: 1.1em; }
 .result-item .time { font-size: 0.85em; opacity: 0.8; }
-
-.controls {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-.ctrl-btn {
-  flex: 1;
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 0.95em;
-}
-.ctrl-btn.start { background: #4caf50; color: #fff; }
-.ctrl-btn.stop { background: #f44336; color: #fff; }
-.ctrl-btn.switch { background: #2196f3; color: #fff; }
+.controls { display: flex; gap: 10px; margin-bottom: 15px; }
+.ctrl-btn { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.95em; color: #fff; }
+.ctrl-btn.start { background: #4caf50; }
+.ctrl-btn.stop { background: #f44336; }
+.ctrl-btn.switch { background: #2196f3; }
 .ctrl-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-.manual-input {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-.manual-input input {
-  flex: 1;
-  padding: 12px;
-  border: 2px solid #4caf50;
-  border-radius: 8px;
-  background: rgba(255,255,255,0.1);
-  color: #fff;
-  font-size: 1.1em;
-  text-align: center;
-}
-.manual-input input:focus { outline: none; border-color: #81c784; }
-.manual-input button {
-  padding: 12px 20px;
-  background: #ff9800;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.stats {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-.stat-box {
-  flex: 1;
-  padding: 10px;
-  background: rgba(255,255,255,0.1);
-  border-radius: 8px;
-  text-align: center;
-}
+.manual-input { display: flex; gap: 10px; margin-bottom: 15px; }
+.manual-input input { flex: 1; }
+.manual-input button { padding: 12px 20px; background: #ff9800; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.stats { display: flex; gap: 10px; margin-bottom: 15px; }
+.stat-box { flex: 1; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 8px; text-align: center; }
 .stat-box .num { font-size: 1.5em; font-weight: bold; color: #4caf50; }
 .stat-box .label { font-size: 0.8em; opacity: 0.8; }
 </style>
@@ -169,149 +54,181 @@ body {
     <h1>📷 ماسح الباركود السريع</h1>
     <p>مسجد المنير - نظام الحضور</p>
   </div>
-  
-  <div class="type-selector">
-    <button class="type-btn active" data-type="fajer" onclick="selectType(this)">
-      <span class="icon">🌅</span>
-      فرسان الفجر
-    </button>
-    <button class="type-btn" data-type="lesson" onclick="selectType(this)">
-      <span class="icon">📚</span>
-      حضور الدرس
-    </button>
+
+  <div class="login-box" id="loginBox">
+    <input type="password" id="pwd" placeholder="كلمة السر" inputmode="numeric" onkeypress="if(event.key==='Enter')doLogin()">
+    <button id="loginBtn" onclick="doLogin()">دخول</button>
+    <div id="loginMsg"></div>
   </div>
-  
-  <div class="stats">
-    <div class="stat-box">
-      <div class="num" id="successCount">0</div>
-      <div class="label">✅ نجاح</div>
+
+  <div id="app" style="display:none">
+    <div class="user-bar">
+      <span id="userName"></span>
+      <button onclick="logout()">خروج</button>
     </div>
-    <div class="stat-box">
-      <div class="num" id="failCount">0</div>
-      <div class="label">❌ فشل</div>
+
+    <div class="type-selector">
+      <button class="type-btn active" data-type="fajer" onclick="selectType(this)"><span class="icon">🌅</span>فرسان الفجر</button>
+      <button class="type-btn" data-type="lesson" onclick="selectType(this)"><span class="icon">📚</span>حضور الدرس</button>
     </div>
-    <div class="stat-box">
-      <div class="num" id="totalCount">0</div>
-      <div class="label">📊 الإجمالي</div>
+
+    <div class="stats">
+      <div class="stat-box"><div class="num" id="successCount">0</div><div class="label">✅ نجاح</div></div>
+      <div class="stat-box"><div class="num" id="failCount">0</div><div class="label">❌ فشل</div></div>
+      <div class="stat-box"><div class="num" id="totalCount">0</div><div class="label">📊 الإجمالي</div></div>
     </div>
-  </div>
-  
-  <div id="status" class="status ready">🟢 جاهز - اضغط "بدء المسح"</div>
-  
-  <div id="reader"></div>
-  
-  <div class="controls">
-    <button class="ctrl-btn start" id="startBtn" onclick="startScanner()">▶️ بدء المسح</button>
-    <button class="ctrl-btn stop" id="stopBtn" onclick="stopScanner()" disabled>⏹️ إيقاف</button>
-    <button class="ctrl-btn switch" id="switchBtn" onclick="switchCamera()" disabled>🔄 تبديل</button>
-  </div>
-  
-  <div class="manual-input">
-    <input type="text" id="manualInput" placeholder="إدخال يدوي أو ماسح USB" onkeypress="if(event.key==='Enter')manualRegister()">
-    <button onclick="manualRegister()">✅</button>
-  </div>
-  
-  <div class="results" id="results">
-    <div style="text-align:center;opacity:0.6">📋 سجل التسجيلات سيظهر هنا</div>
+
+    <div id="status" class="status ready">🟢 جاهز - اضغط "بدء المسح"</div>
+    <div id="reader"></div>
+
+    <div class="controls">
+      <button class="ctrl-btn start" id="startBtn" onclick="startScanner()">▶️ بدء المسح</button>
+      <button class="ctrl-btn stop" id="stopBtn" onclick="stopScanner()" disabled>⏹️ إيقاف</button>
+      <button class="ctrl-btn switch" id="switchBtn" onclick="switchCamera()" disabled>🔄 تبديل</button>
+    </div>
+
+    <div class="manual-input">
+      <input type="text" id="manualInput" placeholder="إدخال يدوي أو ماسح USB" onkeypress="if(event.key==='Enter')manualRegister()">
+      <button onclick="manualRegister()">✅</button>
+    </div>
+
+    <div class="results" id="results">
+      <div class="empty" style="text-align:center;opacity:0.6">📋 سجل التسجيلات سيظهر هنا</div>
+    </div>
   </div>
 </div>
 
 <script>
-// ═══════════════════════════════════════════════════════════
-// ⚙️ ضع رابط Web App الخاص بك هنا
-// ═══════════════════════════════════════════════════════════
-const API_URL = https://script.google.com/macros/s/AKfycbxUae9jCc8cL5GYlMVSi69SgJKksg9FSZGK2ZG9zHk-ysgnDXz_zz00xJqsKJG458_r/exec
-const TEACHER_NAME = 'الإدارة';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxUae9jCc8cL5GYlMVSi69SgJKksg9FSZGK2ZG9zHk-ysgnDXz_zz00xJqsKJG458_r/exec';
+const STORE_KEY = 'monir_scanner_pwd';
 
+let password = '';
 let scanner = null;
 let scanning = false;
 let currentType = 'fajer';
-let currentCameraId = null;
+let cameras = [];
+let cameraIndex = -1;
+let lastCode = '';
 let lastScanTime = 0;
-let stats = { success: 0, fail: 0, total: 0 };
+const stats = { success: 0, fail: 0, total: 0 };
+
+function $(id) { return document.getElementById(id); }
+
+async function callApi(data) {
+  const response = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(data)
+  });
+  return response.json();
+}
+
+function savePassword(value) {
+  try {
+    if (value) localStorage.setItem(STORE_KEY, value);
+    else localStorage.removeItem(STORE_KEY);
+  } catch (e) {}
+}
+
+async function doLogin() {
+  const value = $('pwd').value.trim();
+  const msg = $('loginMsg');
+  if (!value) { msg.innerText = 'أدخل كلمة السر'; return; }
+  msg.innerText = '⏳ جاري الدخول...';
+  $('loginBtn').disabled = true;
+  try {
+    const res = await callApi({ action: 'login', password: value });
+    if (res.ok) {
+      password = value;
+      savePassword(value);
+      $('userName').innerText = 'مرحباً: ' + res.name;
+      $('loginBox').style.display = 'none';
+      $('app').style.display = 'block';
+      $('pwd').value = '';
+      msg.innerText = '';
+      $('manualInput').focus();
+    } else {
+      savePassword('');
+      msg.innerText = '❌ ' + res.msg;
+    }
+  } catch (err) {
+    msg.innerText = '❌ خطأ اتصال: ' + err.message;
+  }
+  $('loginBtn').disabled = false;
+}
+
+async function logout(message) {
+  await stopScanner();
+  password = '';
+  savePassword('');
+  $('app').style.display = 'none';
+  $('loginBox').style.display = 'block';
+  $('loginMsg').innerText = typeof message === 'string' ? message : '';
+}
 
 function selectType(btn) {
   document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   currentType = btn.dataset.type;
+  lastCode = '';
+}
+
+function setStatus(cls, text) {
+  $('status').className = 'status ' + cls;
+  $('status').innerText = text;
 }
 
 async function startScanner() {
-  const status = document.getElementById('status');
-  const startBtn = document.getElementById('startBtn');
-  const stopBtn = document.getElementById('stopBtn');
-  const switchBtn = document.getElementById('switchBtn');
-  
-  status.className = 'status scanning';
-  status.innerText = '🔵 جاري فتح الكاميرا...';
-  startBtn.disabled = true;
-  
+  setStatus('scanning', '🔵 جاري فتح الكاميرا...');
+  $('startBtn').disabled = true;
   try {
-    if (typeof Html5Qrcode === 'undefined') {
-      throw new Error('مكتبة الباركود غير محمّلة');
+    if (typeof Html5Qrcode === 'undefined') throw new Error('مكتبة الباركود غير محمّلة');
+    cameras = await Html5Qrcode.getCameras();
+    if (!cameras || cameras.length === 0) throw new Error('لا توجد كاميرا');
+    if (cameraIndex < 0 || cameraIndex >= cameras.length) {
+      const back = cameras.findIndex(c => /back|rear|environment|خلف/i.test(c.label));
+      cameraIndex = back >= 0 ? back : cameras.length - 1;
     }
-    
-    if (scanner) {
-      try { await scanner.stop(); } catch(e) {}
-      scanner.clear();
-    }
-    
-    scanner = new Html5Qrcode("reader");
-    
-    const devices = await Html5Qrcode.getCameras();
-    if (!devices || devices.length === 0) {
-      throw new Error('لا توجد كاميرا');
-    }
-    
-    const backCam = devices.find(d => 
-      d.label.toLowerCase().includes('back') || 
-      d.label.toLowerCase().includes('environment') ||
-      d.label.toLowerCase().includes('rear')
-    );
-    currentCameraId = backCam ? backCam.id : devices[devices.length - 1].id;
-    
-    await scanner.start(
-      currentCameraId,
-      { fps: 15, qrbox: { width: 280, height: 280 } },
-      onScanSuccess,
-      () => {}
-    );
-    
+    scanner = new Html5Qrcode('reader');
+    await scanner.start(cameras[cameraIndex].id, { fps: 15, qrbox: { width: 280, height: 280 } }, onScanSuccess, () => {});
     scanning = true;
-    stopBtn.disabled = false;
-    switchBtn.disabled = false;
-    status.innerText = '🟢 الكاميرا تعمل - وجّه نحو الباركود';
-    
+    $('stopBtn').disabled = false;
+    $('switchBtn').disabled = cameras.length < 2;
+    setStatus('ready', '🟢 الكاميرا تعمل - وجّه نحو الباركود');
   } catch (err) {
-    status.className = 'status error';
-    status.innerText = '❌ ' + err.message;
-    startBtn.disabled = false;
+    setStatus('error', '❌ ' + (err.message || err));
+    $('startBtn').disabled = false;
   }
 }
 
 async function stopScanner() {
   if (scanner && scanning) {
-    try { await scanner.stop(); scanner.clear(); } catch(e) {}
+    try { await scanner.stop(); scanner.clear(); } catch (e) {}
   }
   scanning = false;
-  document.getElementById('status').className = 'status ready';
-  document.getElementById('status').innerText = '🟢 جاهز';
-  document.getElementById('startBtn').disabled = false;
-  document.getElementById('stopBtn').disabled = true;
-  document.getElementById('switchBtn').disabled = true;
+  scanner = null;
+  setStatus('ready', '🟢 جاهز');
+  $('startBtn').disabled = false;
+  $('stopBtn').disabled = true;
+  $('switchBtn').disabled = true;
 }
 
 async function switchCamera() {
-  if (!scanning) return;
+  if (!scanning || cameras.length < 2) return;
+  cameraIndex = (cameraIndex + 1) % cameras.length;
   await stopScanner();
   await startScanner();
 }
 
 function onScanSuccess(decodedText) {
+  const code = decodedText.trim();
   const now = Date.now();
+  // تجاهل نفس البطاقة لمدة 5 ثواني
+  if (code === lastCode && now - lastScanTime < 5000) return;
   if (now - lastScanTime < 1500) return;
+  lastCode = code;
   lastScanTime = now;
-  processBarcode(decodedText.trim());
+  processBarcode(code);
 }
 
 async function processBarcode(rawData) {
@@ -319,39 +236,26 @@ async function processBarcode(rawData) {
   if (rawData.startsWith('MONIR|') || rawData.startsWith('FAJR|')) {
     studentId = rawData.split('|')[1];
   }
-  
-  const status = document.getElementById('status');
-  status.className = 'status scanning';
-  status.innerText = '⏳ جاري التسجيل...';
-  
+  studentId = studentId.trim();
+  setStatus('scanning', '⏳ جاري التسجيل...');
+
   try {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        action: 'registerByBarcode',
-        studentId: studentId,
-        type: currentType,
-        teacher: TEACHER_NAME
-      })
-    });
-    
-    addResult({ ok: true, name: studentId, msg: '✅ تم التسجيل' }, studentId);
-    status.className = 'status success';
-    status.innerText = '✅ تم: ' + studentId;
-    playSound(true);
-    
+    const res = await callApi({ action: 'registerByBarcode', password: password, studentId: studentId, type: currentType });
+    if (res.auth === false) { logout('❌ ' + res.msg); return; }
+    const ok = !!res.ok;
+    addResult(ok, res.name || studentId, res.msg);
+    setStatus(ok ? 'success' : 'error', ok ? '✅ تم: ' + res.name : '❌ ' + res.msg);
+    playSound(ok);
   } catch (err) {
-    addResult({ ok: false, msg: 'خطأ: ' + err.message }, studentId);
-    status.className = 'status error';
-    status.innerText = '❌ فشل';
+    lastCode = '';
+    addResult(false, studentId, 'خطأ اتصال: ' + err.message);
+    setStatus('error', '❌ فشل الاتصال');
     playSound(false);
   }
 }
 
 function manualRegister() {
-  const input = document.getElementById('manualInput');
+  const input = $('manualInput');
   const id = input.value.trim();
   if (!id) return;
   processBarcode(id);
@@ -359,60 +263,53 @@ function manualRegister() {
   input.focus();
 }
 
-function addResult(res, scannedId) {
-  const container = document.getElementById('results');
-  const time = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  
-  if (res.ok) stats.success++; else stats.fail++;
+function addResult(ok, name, message) {
+  if (ok) stats.success++; else stats.fail++;
   stats.total++;
-  document.getElementById('successCount').innerText = stats.success;
-  document.getElementById('failCount').innerText = stats.fail;
-  document.getElementById('totalCount').innerText = stats.total;
-  
+  $('successCount').innerText = stats.success;
+  $('failCount').innerText = stats.fail;
+  $('totalCount').innerText = stats.total;
+
+  const container = $('results');
+  const empty = container.querySelector('.empty');
+  if (empty) empty.remove();
+
   const div = document.createElement('div');
-  div.className = 'result-item' + (res.ok ? '' : ' error');
-  div.innerHTML = `
-    <div class="name">${res.ok ? '✅' : '❌'} ${res.name || scannedId}</div>
-    <div class="time">🕐 ${time} | ${res.msg}</div>
-  `;
-  
-  if (container.children.length === 1 && container.children[0].style.textAlign === 'center') {
-    container.innerHTML = '';
-  }
-  container.insertBefore(div, container.firstChild);
-  
-  while (container.children.length > 50) {
-    container.removeChild(container.lastChild);
-  }
+  div.className = 'result-item' + (ok ? '' : ' error');
+  const top = document.createElement('div');
+  top.className = 'name';
+  top.textContent = (ok ? '✅ ' : '❌ ') + name;
+  const bottom = document.createElement('div');
+  bottom.className = 'time';
+  bottom.textContent = '🕐 ' + new Date().toLocaleTimeString('ar-EG') + ' | ' + message;
+  div.append(top, bottom);
+  container.prepend(div);
+  while (container.children.length > 50) container.lastElementChild.remove();
 }
 
+let audioCtx = null;
 function playSound(success) {
   try {
-    const audio = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audio.createOscillator();
-    const gain = audio.createGain();
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
     osc.connect(gain);
-    gain.connect(audio.destination);
+    gain.connect(audioCtx.destination);
     osc.frequency.value = success ? 1200 : 400;
-    osc.type = 'sine';
-    gain.gain.setValueAtTime(0.3, audio.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.01, audio.currentTime + 0.2);
-    osc.start(audio.currentTime);
-    osc.stop(audio.currentTime + 0.2);
-  } catch(e) {}
+    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.2);
+  } catch (e) {}
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  const input = document.getElementById('manualInput');
-  if (input) {
-    setTimeout(() => input.focus(), 500);
-    input.addEventListener('paste', (e) => {
-      setTimeout(() => {
-        if (input.value.trim()) manualRegister();
-      }, 100);
-    });
-  }
-});
+$('manualInput').addEventListener('paste', () => setTimeout(manualRegister, 100));
+
+// دخول تلقائي إذا كانت كلمة السر محفوظة على هذا الجهاز
+try {
+  const saved = localStorage.getItem(STORE_KEY);
+  if (saved) { $('pwd').value = saved; doLogin(); }
+} catch (e) {}
 </script>
 </body>
 </html>
